@@ -21,10 +21,10 @@ them.
 
 ## Local setup
 
+Complete the repository's [requirements and dependency setup](../../README.md#requirements),
+then run these commands from the repository root:
+
 ```bash
-cd /Users/anil/projects/sandbox
-corepack enable
-pnpm install
 pnpm --filter @commercekit/sandbox-ccv2 secrets:generate
 pnpm dev:ccv2
 ```
