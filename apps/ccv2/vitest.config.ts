@@ -11,6 +11,10 @@ process.env.MOCK_JWT_KID = "ccv2-test-key";
 process.env.RUN_TOKEN_SIGNING_KEY = "test-only-run-token-signing-key-with-32-bytes-minimum";
 
 export default defineConfig({
+  test: {
+    // Each isolated file starts workerd; bound parallel startup without relaxing test timeouts.
+    maxWorkers: 2,
+  },
   plugins: [
     cloudflareTest({
       wrangler: {

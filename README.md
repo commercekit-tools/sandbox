@@ -35,13 +35,21 @@ The [service catalog](https://commercekit.tools/sandbox),
 
 ## Requirements
 
-- Node.js 24 LTS
+- Node.js 26.13.1 LTS, pinned in both repository and CCv2 build roots
 - pnpm 12.11.2 through Corepack
 
 ```bash
+npm install --global corepack@0.36.0
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 ```
+
+Node 26 does not bundle Corepack. Install the pinned Corepack bootstrap above
+before enabling pnpm. CI uses the existing pnpm setup action. Cloudflare Workers
+Builds reads `apps/ccv2/.node-version`; keep it aligned with the repository pin
+and remove or update any dashboard `NODE_VERSION` override that still selects
+Node 24. This changes the build host; production continues to run on workerd
+with the existing compatibility date, bindings and runtime secrets.
 
 ## Development
 
@@ -94,6 +102,10 @@ require Cloudflare credentials.
 `pnpm security:audit` includes development dependencies and fails on moderate or higher
 advisories. It runs in both `pnpm run ci` and GitHub CI. Development tooling is part of this
 check even when it is absent from the deployed Worker.
+
+Worker tests retain per-file isolation and their existing timeouts while bounding
+concurrent workerd startup to two workers. This avoids resource-contention
+timeouts during local and CI builds without skipping scenarios.
 
 GitHub Actions runs validation only. Production deployment uses Cloudflare Workers Builds, with
 `apps/ccv2` as the root directory. Required runtime secrets and the pre-merge checklist are in

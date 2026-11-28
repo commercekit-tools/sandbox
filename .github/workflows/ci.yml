@@ -34,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Validate development and Cloudflare build toolchains
+        run: pnpm test:toolchain
+
       - name: Audit runtime and development dependencies
         run: pnpm security:audit
 
