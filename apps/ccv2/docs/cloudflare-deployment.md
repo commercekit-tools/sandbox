@@ -9,6 +9,14 @@
 - Preview URLs disabled
 - Observability and sampled traces enabled
 
+## Build toolchain
+
+Use Node.js 26.13.1 and the pinned pnpm 12.11.2. The repository and configured
+Workers Builds root (`apps/ccv2`) each include an aligned `.node-version` file.
+Update or remove a dashboard `NODE_VERSION` override if it still selects Node 24.
+This host-tooling migration does not change the Worker compatibility date,
+Durable Object bindings, signing material or production execution runtime.
+
 ## Introduced by this change
 
 - `workers_dev = false` and a declarative custom-domain route
